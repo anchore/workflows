@@ -13,6 +13,7 @@
 # Permissions (caller workflow must grant):
 #   security-events: write  # to upload CodeQL results to GitHub Security tab
 #   contents: read          # to checkout the repository
+#   actions: read           # codeql-action reads this workflow run; private repos need it
 #
 # Required Secrets:
 #   None
@@ -31,6 +32,7 @@
 #   permissions:
 #     contents: read
 #     security-events: write
+#     actions: read
 #
 #   jobs:
 #     codeql:
@@ -99,6 +101,9 @@ jobs:
     permissions:
       security-events: write
       contents: read
+      # codeql-action reads the workflow run (GET /actions/runs/{id});
+      # without this it fails in private repos with "Resource not accessible by integration".
+      actions: read
     uses: ./.github/workflows/codeql-go.yaml
     with:
       working-directory: ${{ inputs.go-working-directory }}
@@ -114,6 +119,9 @@ jobs:
     permissions:
       security-events: write
       contents: read
+      # codeql-action reads the workflow run (GET /actions/runs/{id});
+      # without this it fails in private repos with "Resource not accessible by integration".
+      actions: read
     uses: ./.github/workflows/codeql-actions.yaml
     with:
       queries: ${{ inputs.queries }}
@@ -126,6 +134,9 @@ jobs:
     permissions:
       security-events: write
       contents: read
+      # codeql-action reads the workflow run (GET /actions/runs/{id});
+      # without this it fails in private repos with "Resource not accessible by integration".
+      actions: read
     uses: ./.github/workflows/codeql-python.yaml
     with:
       queries: ${{ inputs.queries }}
@@ -140,6 +151,9 @@ jobs:
     permissions:
       security-events: write
       contents: read
+      # codeql-action reads the workflow run (GET /actions/runs/{id});
+      # without this it fails in private repos with "Resource not accessible by integration".
+      actions: read
     uses: ./.github/workflows/codeql-javascript.yaml
     with:
       queries: ${{ inputs.queries }}
