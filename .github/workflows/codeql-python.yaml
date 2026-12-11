@@ -10,6 +10,7 @@
 # Permissions:
 #   security-events: write  # to upload CodeQL results to GitHub Security tab
 #   contents: read          # to checkout the repository
+#   actions: read           # codeql-action reads this workflow run; private repos need it
 #
 # Required Secrets:
 #   None
@@ -18,6 +19,7 @@
 #   permissions:
 #     contents: read
 #     security-events: write
+#     actions: read
 #   jobs:
 #     codeql-python:
 #       uses: anchore/workflows/.github/workflows/codeql-python.yaml@main
@@ -53,6 +55,9 @@ jobs:
     permissions:
       security-events: write
       contents: read
+      # codeql-action reads the workflow run (GET /actions/runs/{id});
+      # without this it fails in private repos with "Resource not accessible by integration".
+      actions: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
