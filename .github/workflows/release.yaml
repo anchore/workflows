@@ -67,6 +67,7 @@ jobs:
       - name: Create release
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          TAG_TOKEN: ${{ secrets.TAG_TOKEN }}
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
           RELEASE_VERSION: ${{ github.event.inputs.version }}
         run: make ci-release
